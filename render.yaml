@@ -1,0 +1,102 @@
+# Render Blueprint for PDF Chatbot API ($0 Free Web Service)
+# Connect repository: https://github.com/iompatel/pdf-chatbot
+# Note: Render Free web services sleep after inactivity (cold start ~30-50s).
+# Use Neon Free or Supabase Free PostgreSQL + pgvector for DATABASE_URL
+# (Render Free Postgres expires after 30 days).
+# Use Cloudflare R2 Free tier for S3_* variables so uploads persist across restarts.
+services:
+  - type: web
+    name: pdf-chatbot-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /livez
+    autoDeployTrigger: commit
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: API_PORT
+        value: "10000"
+      - key: PORT
+        value: "10000"
+      - key: DATA_DIR
+        value: /srv/app/data
+      - key: SECRET_KEY
+        generateValue: true
+      - key: METRICS_ENABLED
+        value: "true"
+      - key: METRICS_TOKEN
+        generateValue: true
+      - key: LOG_JSON
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: INGESTION_MODE
+        value: thread
+      - key: INGESTION_WORKERS
+        value: "2"
+      - key: FRONTEND_URL
+        value: https://pdfchatbot.dpdns.org
+      - key: CORS_ORIGINS
+        value: https://pdfchatbot.dpdns.org,https://pdf-chatbot-web.pdfchatbot5.workers.dev
+      - key: ADMIN_LOGIN_ENABLED
+        value: "true"
+      - key: ADMIN_SECRET_KEY
+        generateValue: true
+      - key: ADMIN_FRONTEND_URL
+        value: https://admin.pdfchatbot.dpdns.org
+      - key: ADMIN_CORS_ORIGINS
+        value: https://admin.pdfchatbot.dpdns.org,https://pdf-chatbot-admin.pdfchatbot5.workers.dev
+      - key: ADMIN_ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "15"
+      - key: ADMIN_SESSION_EXPIRE_HOURS
+        value: "8"
+      - key: ADMIN_REQUIRE_MFA
+        value: "true"
+      - key: ADMIN_IMPERSONATION_ENABLED
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: STORAGE_BACKEND
+        value: s3
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_REGION
+        value: auto
+      - key: S3_BUCKET
+        value: pdfchat-uploads
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: EMBEDDING_BACKEND
+        value: hash
+      - key: BREVO_API_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SMTP_TLS
+        value: "true"

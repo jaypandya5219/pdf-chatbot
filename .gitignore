@@ -16,7 +16,7 @@ next-env.d.ts
 *.tsbuildinfo
 
 # Runtime data & logs (local SQLite DB, uploaded PDFs, logs)
-apps/api/data/
+backend/data/
 *.log
 *.db
 *.db-shm
@@ -34,3 +34,8 @@ apps/api/data/
 Thumbs.db
 .idea/
 .vscode/
+.neon
+rbac-api/
+frontend/AGENTS.md
+admin-frontend/AGENTS.md
+PDF_Chatbot_Accounts_and_URLs.docx
